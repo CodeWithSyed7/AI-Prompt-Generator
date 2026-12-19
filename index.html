@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, honest, template-based prompt builder by CodeWithSyed786. Works offline in your browser.">
+  <title>AI Prompt Generator — CodeWithSyed786</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="badge">CodeWithSyed786 · Emanflow Digital</p>
+      <h1>AI Prompt Generator</h1>
+      <p class="sub">Build a clear, well-structured prompt in seconds — then paste it into any AI tool you like.</p>
+      <p class="honest">Honest note: this is a <strong>template-based prompt builder</strong>. It does not call any AI API, needs no key, and works fully offline.</p>
+    </header>
+
+    <section class="card" aria-label="Prompt builder">
+      <label for="category">1. Category</label>
+      <select id="category">
+        <option value="website">Website</option>
+        <option value="marketing">Marketing</option>
+        <option value="study">Study</option>
+        <option value="business">Business</option>
+        <option value="image">Image</option>
+      </select>
+
+      <label for="goal">2. Your goal</label>
+      <input id="goal" type="text" placeholder="e.g. a landing page for my bakery shop" maxlength="200">
+
+      <label for="audience">3. Audience (optional)</label>
+      <input id="audience" type="text" placeholder="e.g. local families who order cakes" maxlength="200">
+
+      <label for="tone">4. Tone</label>
+      <select id="tone">
+        <option value="professional">Professional</option>
+        <option value="friendly">Friendly</option>
+        <option value="simple">Simple &amp; easy</option>
+        <option value="creative">Creative</option>
+        <option value="formal">Formal</option>
+      </select>
+
+      <label for="details">5. Extra details (optional)</label>
+      <textarea id="details" rows="3" placeholder="Anything else the AI should know…" maxlength="600"></textarea>
+
+      <button id="generateBtn" class="primary" type="button">✨ Generate Prompt</button>
+      <p id="msg" class="msg" role="status"></p>
+
+      <label for="output">Your prompt</label>
+      <textarea id="output" rows="10" readonly placeholder="Your generated prompt will appear here…"></textarea>
+
+      <div class="row">
+        <button id="copyBtn" type="button">📋 Copy Prompt</button>
+        <button id="saveBtn" type="button">⭐ Save Favourite</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Saved favourites">
+      <h2>⭐ Saved Favourites</h2>
+      <p class="small">Saved in your browser only (localStorage). Nothing is sent anywhere.</p>
+      <ul id="favList" class="favs"></ul>
+      <p id="favEmpty" class="small">No favourites yet. Generate a prompt and tap “Save Favourite”.</p>
+    </section>
+
+    <footer>Made by <strong>Syed Eman</strong> · CodeWithSyed786 · Plain HTML, CSS &amp; JavaScript — easy to read and edit.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

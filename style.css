@@ -1,0 +1,38 @@
+/* AI Prompt Generator — navy / blue theme. Edit colours here. */
+:root{
+  --navy:#070b14; --card:#0d1526; --line:#1c2b4a;
+  --blue:#258bff; --blue2:#1677ff; --text:#f2f6ff; --muted:#9db2d6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+  background:radial-gradient(900px 500px at 50% -10%,#123a7a 0%,var(--navy) 55%);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 40px}
+.hero{text-align:center;padding:18px 8px 8px}
+.badge{display:inline-block;margin:0;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;background:rgba(37,139,255,.08)}
+h1{margin:14px 0 6px;font-size:clamp(32px,7vw,52px);letter-spacing:-.5px;
+  background:linear-gradient(90deg,#fff,#7db9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0 auto 10px;max-width:540px;line-height:1.55}
+.honest{color:#bcd6ff;font-size:14px;background:rgba(37,139,255,.1);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:600px;margin:12px auto 0;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:20px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.card h2{margin:0 0 4px;font-size:20px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:#081020;color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+textarea{resize:vertical;line-height:1.55}
+button{cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:13px 18px;
+  border:1px solid var(--line);background:#12203f;color:var(--text);transition:transform .15s,background .15s}
+button:hover{background:#182c55;transform:translateY(-1px)}
+.primary{width:100%;margin-top:20px;border:0;color:#fff;font-size:17px;
+  background:linear-gradient(90deg,var(--blue2),var(--blue));box-shadow:0 10px 26px rgba(22,119,255,.35)}
+.row{display:flex;gap:12px;margin-top:12px}
+.row button{flex:1}
+.msg{min-height:20px;color:#8fd0ff;font-size:14px;margin:10px 0 0;text-align:center}
+.small{color:var(--muted);font-size:14px;line-height:1.5}
+.favs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.favs li{background:#081020;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.favs pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;margin:0 0 10px;line-height:1.5}
+.favs .row{margin-top:0}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px;line-height:1.6}
+@media(max-width:520px){.row{flex-direction:column}.card{padding:16px}}
