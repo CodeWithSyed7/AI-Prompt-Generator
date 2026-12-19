@@ -36,3 +36,8 @@ button:hover{background:#182c55;transform:translateY(-1px)}
 .favs .row{margin-top:0}
 footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px;line-height:1.6}
 @media(max-width:520px){.row{flex-direction:column}.card{padding:16px}}
+
+/* Accessibility polish: visible focus, 44px targets, reduced motion */
+:focus-visible{outline:3px solid #7db9ff;outline-offset:3px}
+button,select,input,textarea,a.card,.btn{min-height:44px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
