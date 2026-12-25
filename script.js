@@ -63,7 +63,7 @@ var TEMPLATES = {
 
 // Build the final prompt text from the user's choices.
 // This is a pure function (no DOM), so it is easy to test.
-function buildPrompt(category, goal, audience, tone, details) {
+function buildPrompt(category, goal, audience, tone, details, language, format) {
   var t = TEMPLATES[category] || TEMPLATES.website;
   goal = (goal || "").trim() || "my idea";
   tone = (tone || "professional").trim();
@@ -86,6 +86,10 @@ function buildPrompt(category, goal, audience, tone, details) {
     lines.push("Extra details: " + details);
   }
   lines.push("");
+  lines.push("Answer language: " + (language || "English") + ".");
+  if (format === "short") lines.push("Keep the answer short and simple, under 200 words.");
+  else if (format === "checklist") lines.push("Give the answer as a step-by-step checklist I can tick off.");
+  else lines.push("Give a detailed answer with clear headings.");
   lines.push("Keep the answer clear, practical and easy to follow.");
   return lines.join("\n");
 }
@@ -168,8 +172,10 @@ if (typeof document !== "undefined") {
     }
     $("output").value = buildPrompt(
       $("category").value, $("goal").value, $("audience").value,
-      $("tone").value, $("details").value
+      $("tone").value, $("details").value,
+      $("language").value, $("format").value
     );
+    updateCount();
     showMsg("✅ Prompt ready! Copy it or save it as a favourite.");
   });
 
@@ -186,6 +192,40 @@ if (typeof document !== "undefined") {
     saveFavourites(list.slice(0, 30)); // keep the newest 30
     renderFavourites();
     showMsg("⭐ Saved to favourites!");
+  });
+
+  function updateCount() {
+    var text = $("output").value.trim();
+    $("count").textContent = text
+      ? text.length + " characters · " + text.split(/\\s+/).length + " words"
+      : "";
+  }
+  $("output").addEventListener("input", updateCount);
+
+  $("downloadBtn").addEventListener("click", function () {
+    var text = $("output").value.trim();
+    if (!text) { showMsg("Generate a prompt first 🙂"); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    a.download = "my-prompt.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showMsg("⬇ Downloaded my-prompt.txt");
+  });
+
+  $("clearBtn").addEventListener("click", function () {
+    ["goal", "audience", "details", "output"].forEach(function (id) { $(id).value = ""; });
+    updateCount();
+    showMsg("Cleared. Start again 🙂");
+    $("goal").focus();
+  });
+
+  document.querySelectorAll("#examples .chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      $("category").value = chip.getAttribute("data-cat");
+      $("goal").value = chip.getAttribute("data-goal");
+      $("generateBtn").click();
+    });
   });
 
   renderFavourites();

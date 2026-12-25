@@ -13,7 +13,11 @@ This is a **template-based prompt builder**, not an AI model. It does **not** ca
 - **5 categories:** Website, Marketing, Study, Business, Image
 - **Your inputs:** goal, audience (optional), tone, extra details (optional)
 - **Generates** a structured prompt locally from a template (role + task + audience + tone + numbered points)
+- **Answer language** — English, Urdu or Roman Urdu
+- **Answer format** — detailed, short, or step-by-step checklist
+- **Example chips** — one tap fills the form and generates
 - **Copy button** — one tap to copy the prompt
+- **Download .txt** and **Clear** buttons, with a live character/word count
 - **Save favourites** — stored in your browser's `localStorage` only; nothing is sent anywhere
 - Navy/blue design, mobile-friendly
 
@@ -39,6 +43,7 @@ python3 -m http.server 8000
 | `style.css` | Navy/blue design |
 | `script.js` | Templates + generation, copy and favourites logic (simply commented) |
 | `cover.svg` | Cover art shown at the top of this README |
+| `test.js` | Node tests for `buildPrompt` — run `node test.js` |
 
 ## Edit it yourself
 

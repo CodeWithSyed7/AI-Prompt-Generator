@@ -41,8 +41,34 @@
         <option value="formal">Formal</option>
       </select>
 
-      <label for="details">5. Extra details (optional)</label>
+      <div class="grid2">
+        <div>
+          <label for="language">5. Answer language</label>
+          <select id="language">
+            <option value="English">English</option>
+            <option value="Urdu">Urdu</option>
+            <option value="Roman Urdu">Roman Urdu</option>
+          </select>
+        </div>
+        <div>
+          <label for="format">6. Answer format</label>
+          <select id="format">
+            <option value="detailed">Detailed</option>
+            <option value="short">Short &amp; simple</option>
+            <option value="checklist">Step-by-step checklist</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="details">7. Extra details (optional)</label>
       <textarea id="details" rows="3" placeholder="Anything else the AI should know…" maxlength="600"></textarea>
+
+      <p class="small">Try an example:</p>
+      <div class="chips" id="examples">
+        <button type="button" class="chip" data-cat="website" data-goal="a landing page for my bakery shop">Bakery website</button>
+        <button type="button" class="chip" data-cat="marketing" data-goal="a new clothing shop in my city">Shop marketing</button>
+        <button type="button" class="chip" data-cat="study" data-goal="photosynthesis for class 9">Study topic</button>
+      </div>
 
       <button id="generateBtn" class="primary" type="button">✨ Generate Prompt</button>
       <p id="msg" class="msg" role="status"></p>
@@ -54,6 +80,11 @@
         <button id="copyBtn" type="button">📋 Copy Prompt</button>
         <button id="saveBtn" type="button">⭐ Save Favourite</button>
       </div>
+      <div class="row">
+        <button id="downloadBtn" type="button">⬇ Download .txt</button>
+        <button id="clearBtn" type="button">🧹 Clear</button>
+      </div>
+      <p id="count" class="small" aria-live="polite"></p>
     </section>
 
     <section class="card" aria-label="Saved favourites">

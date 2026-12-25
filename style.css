@@ -41,3 +41,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px;line-
 :focus-visible{outline:3px solid #7db9ff;outline-offset:3px}
 button,select,input,textarea,a.card,.btn{min-height:44px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{padding:8px 14px;border-radius:999px;font-size:14px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
